@@ -1,16 +1,9 @@
 
 package aiss.bitbucketminer.model;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
-@JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder({
-    "display_name",
-    "uuid",
-    "nickname"
-})
+
 public class User {
 
     @JsonProperty("display_name")
