@@ -10,8 +10,20 @@ public class Issue {
     private String id;
     @JsonProperty("title")
     private String title;
+    @JsonProperty("description")
+    private String description;
     @JsonProperty("state")
     private String state;
+    @JsonProperty("created_on")
+    private String createdAt;
+    @JsonProperty("updated_on")
+    private String updatedAt;
+    @JsonProperty("resolved_on")
+    private String closedAt;
+    @JsonProperty("votes")
+    private int votes;
+    @JsonProperty("labels")
+    private List<String> labels;
     @JsonProperty("author")
     private User author;
     @JsonProperty("assignee")
@@ -39,6 +51,16 @@ public class Issue {
         this.title = title;
     }
 
+    @JsonProperty("description")
+    public String getDescription() {
+        return description;
+    }
+
+    @JsonProperty("description")
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
     @JsonProperty("state")
     public String getState() {
         return state;
@@ -47,6 +69,56 @@ public class Issue {
     @JsonProperty("state")
     public void setState(String state) {
         this.state = state;
+    }
+
+    @JsonProperty("created_on")
+    public String getCreatedAt() {
+        return createdAt;
+    }
+
+    @JsonProperty("created_on")
+    public void setCreatedAt(String createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    @JsonProperty("updated_on")
+    public String getUpdatedAt() {
+        return updatedAt;
+    }
+
+    @JsonProperty("updated_on")
+    public void setUpdatedAt(String updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
+    @JsonProperty("resolved_on")
+    public String getClosedAt() {
+        return closedAt;
+    }
+
+    @JsonProperty("resolved_on")
+    public void setClosedAt(String closedAt) {
+        this.closedAt = closedAt;
+    }
+
+    @JsonProperty("votes")
+    public int getVotes() {
+        return votes;
+    }
+
+    @JsonProperty("votes")
+    public void setVotes(int votes) {
+        this.votes = votes;
+    }
+
+    @JsonProperty("labels")
+    public List<String> getLabels() {
+        return labels;
+    }
+
+    @JsonProperty("labels")
+    public void setLabels(List<String> labels) {
+        this.labels = labels;
     }
 
     @JsonProperty("author")
