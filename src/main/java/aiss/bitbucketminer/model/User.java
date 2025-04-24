@@ -1,63 +1,105 @@
 
 package aiss.bitbucketminer.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.Map;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class User {
 
     @JsonProperty("display_name")
-    private String displayName; //username
+    private String name;
     @JsonProperty("uuid")
-    private String uuid;  //id
+    private String id;  //id
     @JsonProperty("nickname")
-    private String nickname;
+    private String username;
+
+    private String avatar_url;
+    private String web_url;
+
+    @JsonProperty("links")
+    private void unpackLinks(Map<String, Map<String, String>> link) {
+        if(link.containsKey("avatar")) {
+            this.avatar_url = link.get("avatar").get("href");
+        }
+        if(link.containsKey("html")) {
+            this.web_url = link.get("html").get("href");
+        }
+    }
+
 
     @JsonProperty("display_name")
-    public String getDisplayName() {
-        return displayName;
+    public String getName() {
+        return name;
     }
 
     @JsonProperty("display_name")
-    public void setDisplayName(String displayName) {
-        this.displayName = displayName;
+    public void setName(String name) {
+        this.name = name;
     }
 
     @JsonProperty("uuid")
-    public String getUuid() {
-        return uuid;
+    public String getId() {
+        return id;
     }
 
     @JsonProperty("uuid")
-    public void setUuid(String uuid) {
-        this.uuid = uuid;
+    public void setId(String id) {
+        this.id = id;
     }
 
     @JsonProperty("nickname")
-    public String getNickname() {
-        return nickname;
+    public String getUsername() {
+        return username;
     }
 
     @JsonProperty("nickname")
-    public void setNickname(String nickname) {
-        this.nickname = nickname;
+    public void setUsername(String username) {
+        this.username = username;
     }
+
+    public String getAvatar_url() {
+        return avatar_url;
+    }
+
+    public void setAvatar_url(String avatar_url) {
+        this.avatar_url = avatar_url;
+    }
+
+    public String getWeb_url() {
+        return web_url;
+    }
+
+    public void setWeb_url(String web_url) {
+        this.web_url = web_url;
+    }
+
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append(User.class.getName()).append('@').append(Integer.toHexString(System.identityHashCode(this))).append('[');
-        sb.append("displayName");
+        sb.append("name");
         sb.append('=');
-        sb.append(((this.displayName == null)?"<null>":this.displayName));
+        sb.append(((this.name == null)?"<null>":this.name));
         sb.append(',');
-        sb.append("uuid");
+        sb.append("id");
         sb.append('=');
-        sb.append(((this.uuid == null)?"<null>":this.uuid));
+        sb.append(((this.id == null)?"<null>":this.id));
         sb.append(',');
-        sb.append("nickname");
+        sb.append("username");
         sb.append('=');
-        sb.append(((this.nickname == null)?"<null>":this.nickname));
+        sb.append(((this.username == null)?"<null>":this.username));
+        sb.append(',');
+        sb.append("avatar_url");
+        sb.append('=');
+        sb.append(((this.avatar_url == null)?"<null>":this.avatar_url));
+        sb.append(',');
+        sb.append("web_url");
+        sb.append('=');
+        sb.append(((this.web_url == null)?"<null>":this.web_url));
         sb.append(',');
         if (sb.charAt((sb.length()- 1)) == ',') {
             sb.setCharAt((sb.length()- 1), ']');

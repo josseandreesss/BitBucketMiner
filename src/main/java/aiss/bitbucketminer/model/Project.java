@@ -1,9 +1,12 @@
 package aiss.bitbucketminer.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
+import java.util.Map;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Project {
     @JsonProperty("id")
     private String id;
@@ -14,6 +17,14 @@ public class Project {
     @JsonProperty("commits")
     private List<Commit> commits;
 
+    private String web_url;
+
+    @JsonProperty("links")
+    private void unpackLinks (Map<String, Map<String, String>> link) {
+        if(link.containsKey("html")) {
+            this.web_url = link.get("html").get("href");
+        }
+    }
     // Getters and Setters
     @JsonProperty("id")
     public String getId() {
@@ -34,6 +45,10 @@ public class Project {
     public void setName(String name) {
         this.name = name;
     }
+
+    public String getWeb_url() { return web_url; }
+
+    public void setWeb_url(String web_url) { this.web_url = web_url; }
 
     @JsonProperty("issues")
     public List<Issue> getIssues() {
@@ -66,6 +81,10 @@ public class Project {
         sb.append("name");
         sb.append('=');
         sb.append(((this.name == null)?"<null>":this.name));
+        sb.append(',');
+        sb.append("web_url");
+        sb.append('=');
+        sb.append(((this.web_url == null)?"<null>":this.web_url));
         sb.append(',');
         sb.append("issues");
         sb.append('=');

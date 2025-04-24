@@ -1,18 +1,20 @@
 
 package aiss.bitbucketminer.model;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Comment {
 
     @JsonProperty("id")
     private String id;
     @JsonProperty("content")
     private String content;
-    @JsonProperty("date")
-    private String date;
+    @JsonProperty("created_on")
+    private String createdAt;
+    @JsonProperty("updated_on")
+    private String updatedAt;
     @JsonProperty("author")
     private User author;
 
@@ -36,14 +38,24 @@ public class Comment {
         this.content = content;
     }
 
-    @JsonProperty("date")
-    public String getDate() {
-        return date;
+    @JsonProperty("created_on")
+    public String getCreatedAt() {
+        return createdAt;
     }
 
-    @JsonProperty("date")
-    public void setDate(String date) {
-        this.date = date;
+    @JsonProperty("created_on")
+    public void setCreatedAt(String createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    @JsonProperty("updated_on")
+    public String getUpdatedAt() {
+        return updatedAt;
+    }
+
+    @JsonProperty("updated_on")
+    public void setUpdatedAt(String updatedAt) {
+        this.updatedAt = updatedAt;
     }
 
     @JsonProperty("author")
@@ -69,9 +81,13 @@ public class Comment {
         sb.append('=');
         sb.append(((this.content == null)?"<null>":this.content));
         sb.append(',');
-        sb.append("date");
+        sb.append("createdAt");
         sb.append('=');
-        sb.append(((this.date == null)?"<null>":this.date));
+        sb.append(((this.createdAt == null)?"<null>":this.createdAt));
+        sb.append(',');
+        sb.append("updatedAt");
+        sb.append('=');
+        sb.append(((this.updatedAt == null)?"<null>":this.updatedAt));
         sb.append(',');
         sb.append("author");
         sb.append('=');

@@ -10,8 +10,6 @@ public class Author {
 
     @JsonProperty("raw")
     private String raw;
-    @JsonProperty("user")
-    private User user;
 
     @JsonProperty("raw")
     public String getRaw() {
@@ -23,15 +21,20 @@ public class Author {
         this.raw = raw;
     }
 
-    @JsonProperty("user")
-    public User getUser() {
-        return user;
+    public String getAuthorName() {
+        if(raw != null && raw.contains("<")) {
+            return raw.substring(0, raw.indexOf("<")).trim();
+        }
+        return null;
     }
 
-    @JsonProperty("user")
-    public void setUser(User user) {
-        this.user = user;
+    public String getAuthorEmail() {
+        if(raw != null && raw.contains("<") && raw.contains(">")) {
+            return raw.substring(raw.indexOf("<") + 1, raw.indexOf(">")).trim();
+        }
+        return null;
     }
+
 
     @Override
     public String toString() {
@@ -41,10 +44,16 @@ public class Author {
         sb.append('=');
         sb.append(((this.raw == null)?"<null>":this.raw));
         sb.append(',');
-        sb.append("user");
+        sb.append("author_name");
         sb.append('=');
-        sb.append(((this.user == null)?"<null>":this.user));
+        sb.append(((getAuthorName() == null)?"<null>":getAuthorName()));
         sb.append(',');
+        sb.append("author_email");
+        sb.append('=');
+        sb.append(((getAuthorEmail() == null)?"<null>":getAuthorEmail()));
+        sb.append(',');
+
+
         if (sb.charAt((sb.length()- 1)) == ',') {
             sb.setCharAt((sb.length()- 1), ']');
         } else {
