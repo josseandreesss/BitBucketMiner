@@ -1,8 +1,7 @@
 
-package aiss.bitbucketminer.model.commitdata;
+package aiss.bitbucketminer.model.auxiliarclasses;
 
 
-import aiss.bitbucketminer.model.User;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 
