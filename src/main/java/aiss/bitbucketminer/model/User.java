@@ -1,6 +1,7 @@
 
 package aiss.bitbucketminer.model;
 
+import aiss.bitbucketminer.model.auxiliar.Links;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -15,19 +16,8 @@ public class User {
     private String id;  //id
     @JsonProperty("nickname")
     private String username;
-
-    private String avatar_url;
-    private String web_url;
-
     @JsonProperty("links")
-    private void unpackLinks(Map<String, Map<String, String>> link) {
-        if(link.containsKey("avatar")) {
-            this.avatar_url = link.get("avatar").get("href");
-        }
-        if(link.containsKey("html")) {
-            this.web_url = link.get("html").get("href");
-        }
-    }
+    private Links links;
 
 
     @JsonProperty("display_name")
@@ -61,22 +51,12 @@ public class User {
     }
 
     public String getAvatar_url() {
-        return avatar_url;
-    }
-
-    public void setAvatar_url(String avatar_url) {
-        this.avatar_url = avatar_url;
+        return links != null && links.getAvatar() != null ? links.getAvatar().getHref() : null;
     }
 
     public String getWeb_url() {
-        return web_url;
+        return links != null && links.getHtml() != null ? links.getHtml().getHref() : null;
     }
-
-    public void setWeb_url(String web_url) {
-        this.web_url = web_url;
-    }
-
-
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
@@ -95,11 +75,11 @@ public class User {
         sb.append(',');
         sb.append("avatar_url");
         sb.append('=');
-        sb.append(((this.avatar_url == null)?"<null>":this.avatar_url));
+        sb.append(((getAvatar_url() == null)?"<null>":getAvatar_url()));
         sb.append(',');
         sb.append("web_url");
         sb.append('=');
-        sb.append(((this.web_url == null)?"<null>":this.web_url));
+        sb.append(((getWeb_url() == null)?"<null>":getWeb_url()));
         sb.append(',');
         if (sb.charAt((sb.length()- 1)) == ',') {
             sb.setCharAt((sb.length()- 1), ']');
