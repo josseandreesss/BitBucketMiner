@@ -21,14 +21,9 @@ public class Commit {
     private String message;
     @JsonProperty("author")
     private Author author;
-    private String web_url;
-
     @JsonProperty("links")
-    private void unpackLinks (Map<String, Map<String, String>> link) {
-        if(link.containsKey("html")) {
-            this.web_url = link.get("html").get("href");
-        }
-    }
+    private Links links;
+
 
     @JsonProperty("hash")
     public String getId() {
@@ -61,6 +56,7 @@ public class Commit {
     public String getTitle() {
         return title;
     }
+
     public void setTitle(String title) {
         this.title = title;
     }
@@ -75,10 +71,9 @@ public class Commit {
 
     public void setAuthor(Author author) { this.author = author; }
 
-    public String getWeb_url() { return web_url; }
-
-    public void setWeb_url(String web_url) { this.web_url = web_url; }
-
+    public String getWeb_url() {
+        return links != null && links.getHtml() != null ? links.getHtml().getHref() : null;
+    }
 
 
     @Override
