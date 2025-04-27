@@ -93,7 +93,7 @@ public class Issue {
       //  this.closedAt = closedAt;
     //}
 
-    public int getVotes() {
+    public Integer getVotes() {
         return votes;
     }
 
