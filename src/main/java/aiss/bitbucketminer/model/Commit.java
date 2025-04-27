@@ -12,7 +12,9 @@ import java.util.Map;
 public class Commit {
 
     @JsonProperty("hash")
-    private String id; //id
+    private String id;
+    @JsonProperty("title")
+    private String title;
     @JsonProperty("date")
     private String authored_date;
     @JsonProperty("message")
@@ -57,10 +59,10 @@ public class Commit {
     }
 
     public String getTitle() {
-        if(message != null) {
-            return message.split("\n", 2)[0];
-        }
-        return null;
+        return title;
+    }
+    public void setTitle(String title) {
+        this.title = title;
     }
 
     public String getAuthorName() {
