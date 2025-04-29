@@ -25,8 +25,8 @@ public class Issue {
     private String closedAt;
     @JsonProperty("votes")
     private Integer votes;
-    @JsonProperty("labels")  // no sale en el JSON
-    private List<String> labels;
+    @JsonProperty("kind")
+    private String labels;
     @JsonProperty("reporter")
     private User author;
     @JsonProperty("assignee")
@@ -50,40 +50,21 @@ public class Issue {
         this.title = title;
     }
 
-    public String getDescription() {
-        return description != null ? description.getRaw() : null;
-    }
+    public Content getDescription() { return description; }
 
-    public void setDescription(String description) {
-        if (this.description == null) {
-            this.description = new Content();
-        }
-        this.description.setRaw(description);
-    }
+    public void setDescription(Content description) { this.description = description; }
 
-    public String getState() {
-        return state;
-    }
+    public String getState() { return state; }
 
-    public void setState(String state) {
-        this.state = state;
-    }
+    public void setState(String state) { this.state = state; }
 
-    public String getCreatedAt() {
-        return createdAt;
-    }
+    public String getCreatedAt() { return createdAt; }
 
-    public void setCreatedAt(String createdAt) {
-        this.createdAt = createdAt;
-    }
+    public void setCreatedAt(String createdAt) { this.createdAt = createdAt; }
 
-    public String getUpdatedAt() {
-        return updatedAt;
-    }
+    public String getUpdatedAt() { return updatedAt; }
 
-    public void setUpdatedAt(String updatedAt) {
-        this.updatedAt = updatedAt;
-    }
+    public void setUpdatedAt(String updatedAt) { this.updatedAt = updatedAt; }
 
     public String getClosedAt() { return closedAt; }
 
@@ -93,9 +74,9 @@ public class Issue {
 
     public void setVotes(Integer votes) { this.votes = votes; }
 
-    public List<String> getLabels() { return labels; }
+    public String getLabels() { return labels; }
 
-    public void setLabels(List<String> labels) { this.labels = labels; }
+    public void setLabels(String labels) { this.labels = labels; }
 
     public User getAuthor() { return author; }
 
