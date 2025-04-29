@@ -21,18 +21,18 @@ public class Issue {
     private String createdAt;
     @JsonProperty("updated_on")
     private String updatedAt;
-    //@JsonProperty("resolved_on")  //no sale en el JSON
-    //private String closedAt;
+    @JsonProperty("resolved_on")  //no sale en el JSON
+    private String closedAt;
     @JsonProperty("votes")
     private Integer votes;
-    //@JsonProperty("labels")  // no sale en el JSON
-    //private List<String> labels;
+    @JsonProperty("labels")  // no sale en el JSON
+    private List<String> labels;
     @JsonProperty("reporter")
     private User author;
     @JsonProperty("assignee")
     private User assignee;
-    //@JsonProperty("comments")
-    //private List<Comment> comments;
+    @JsonProperty("comments")
+    private List<Comment> comments;
 
     public Long getId() {
         return id;
@@ -85,49 +85,29 @@ public class Issue {
         this.updatedAt = updatedAt;
     }
 
-    //public String getClosedAt() {
-    //    return closedAt;
-    //}
+    public String getClosedAt() { return closedAt; }
 
-    //public void setClosedAt(String closedAt) {
-      //  this.closedAt = closedAt;
-    //}
+    public void setClosedAt(String closedAt) { this.closedAt = closedAt; }
 
-    public Integer getVotes() {
-        return votes;
-    }
+    public Integer getVotes() { return votes; }
 
-    public void setVotes(Integer votes) {
-        this.votes = votes;
-    }
+    public void setVotes(Integer votes) { this.votes = votes; }
 
-    //public List<String> getLabels() {
-      //  return labels;
-    //}
+    public List<String> getLabels() { return labels; }
 
-    //public void setLabels(List<String> labels) {
-      //  this.labels = labels;
-    //}
+    public void setLabels(List<String> labels) { this.labels = labels; }
 
-    public User getAuthor() {
-        return author;
-    }
+    public User getAuthor() { return author; }
 
-    public void setAuthor(User author) {
-        this.author = author;
-    }
+    public void setAuthor(User author) { this.author = author; }
 
-    public User getAssignee() {
-        return assignee;
-    }
+    public User getAssignee() { return assignee; }
 
-    public void setAssignee(User assignee) {
-        this.assignee = assignee;
-    }
+    public void setAssignee(User assignee) { this.assignee = assignee; }
 
-    //public List<Comment> getComments() { return comments; }
+    public List<Comment> getComments() { return comments; }
 
-    //public void setComments(List<Comment> comments) { this.comments = comments; }
+    public void setComments(List<Comment> comments) { this.comments = comments; }
 
     @Override
     public String toString() {
