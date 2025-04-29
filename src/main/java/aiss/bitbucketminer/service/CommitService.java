@@ -17,18 +17,9 @@ public class CommitService {
     @Autowired
     RestTemplate restTemplate;
 
-    public List<Commit> getCommits(String workspace, String repoSlug) {
-        String uri = "https://api.bitbucket.org/2.0/repositories/{workspace}/{repoSlug}/commits";
-        ResponseEntity<Commit> response = restTemplate.exchange(uri, HttpMethod.GET, null, Commit.class, workspace, repoSlug);
+    public List<Commit> getCommits(String workspace, String repo) {
+        String uri = "https://api.bitbucket.org/2.0/repositories/" + workspace + "/" + repo + "/commits";
+        ResponseEntity<Commit> response = restTemplate.exchange(uri, HttpMethod.GET, null, Commit.class);
         return List.of(response.getBody());
-    }
-
-    public Commit createCommit(String workspace, String repoSlug){
-        Commit commit = null;
-        String uri = "https://api.bitbucket.org/2.0/repositories/{workspace}/{repoSlug}/commits";
-        HttpEntity<Commit> request = new HttpEntity<>(commit);
-        ResponseEntity<Commit> response = restTemplate.exchange(uri, HttpMethod.POST, request, Commit.class, workspace, repoSlug);
-        commit = response.getBody();
-        return commit;
     }
 }

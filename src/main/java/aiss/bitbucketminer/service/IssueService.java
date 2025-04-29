@@ -29,12 +29,4 @@ public class IssueService {
         ResponseEntity<Issue> response = restTemplate.exchange(uri, HttpMethod.GET, req, Issue.class);
         return List.of(response.getBody());
     }
-
-    public Issue createIssue(Issue issue, String workspace, String repo) {
-        String uri = "https://api.bitbucket.org/2.0/repositories/" + workspace + "/" + repo + "/issues";
-        HttpEntity<Issue> request = new HttpEntity<>(issue);
-        ResponseEntity<Issue> response = restTemplate.exchange(uri, HttpMethod.POST, request, Issue.class);
-        issue = response.getBody();
-        return issue;
-    }
 }

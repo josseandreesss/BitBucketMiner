@@ -25,18 +25,4 @@ class IssueServiceTest {
         assertNotNull(issues);
         System.out.println(issues);
     }
-
-    @Test
-    @DisplayName("Create an issue")
-    void createIssue() {
-        Issue newIssue = new Issue();
-        newIssue.setTitle("Issue de ejemplo");
-        newIssue.setDescription("Descripcion del ejemplo");
-        newIssue.setCreatedAt("2025-04-26T12:36:00");
-        Issue createIssue = issueService.createIssue(newIssue, "gentlero", "bitbucket-api");
-        assertNotNull(createIssue);
-        assertEquals("Issue de ejemplo", newIssue.getTitle());
-        assertEquals("Descripcion del ejemplo", newIssue.getDescription());
-        System.out.println(createIssue);
-    }
 }
