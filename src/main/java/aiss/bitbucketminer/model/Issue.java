@@ -4,13 +4,11 @@ import aiss.bitbucketminer.model.auxiliar.Content;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import java.util.List;
-
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Issue {
 
     @JsonProperty("id")
-    private Long id;
+    private Integer id;
     @JsonProperty("title")
     private String title;
     @JsonProperty("content")
@@ -21,8 +19,6 @@ public class Issue {
     private String createdAt;
     @JsonProperty("updated_on")
     private String updatedAt;
-    @JsonProperty("resolved_on")  //no sale en el JSON
-    private String closedAt;
     @JsonProperty("votes")
     private Integer votes;
     @JsonProperty("kind")
@@ -31,69 +27,14 @@ public class Issue {
     private User author;
     @JsonProperty("assignee")
     private User assignee;
-    @JsonProperty("comments")
-    private List<Comment> comments;
+    //@JsonProperty("comments")
+    //private List<Comment> comments;
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public Content getDescription() { return description; }
-
-    public void setDescription(Content description) { this.description = description; }
-
-    public String getState() { return state; }
-
-    public void setState(String state) { this.state = state; }
-
-    public String getCreatedAt() { return createdAt; }
-
-    public void setCreatedAt(String createdAt) { this.createdAt = createdAt; }
-
-    public String getUpdatedAt() { return updatedAt; }
-
-    public void setUpdatedAt(String updatedAt) { this.updatedAt = updatedAt; }
-
-    public String getClosedAt() { return closedAt; }
-
-    public void setClosedAt(String closedAt) { this.closedAt = closedAt; }
-
-    public Integer getVotes() { return votes; }
-
-    public void setVotes(Integer votes) { this.votes = votes; }
-
-    public String getLabels() { return labels; }
-
-    public void setLabels(String labels) { this.labels = labels; }
-
-    public User getAuthor() { return author; }
-
-    public void setAuthor(User author) { this.author = author; }
-
-    public User getAssignee() { return assignee; }
-
-    public void setAssignee(User assignee) { this.assignee = assignee; }
-
-    public List<Comment> getComments() { return comments; }
-
-    public void setComments(List<Comment> comments) { this.comments = comments; }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append(Comment.class.getName()).append('@').append(Integer.toHexString(System.identityHashCode(this))).append('[');
+        sb.append(Issue.class.getName()).append('@').append(Integer.toHexString(System.identityHashCode(this))).append('[');
         sb.append("id");
         sb.append('=');
         sb.append(((this.id == null)?"<null>":this.id));
@@ -140,6 +81,6 @@ public class Issue {
             sb.append(']');
         }
         return sb.toString();
-    }
+        }
 
 }
