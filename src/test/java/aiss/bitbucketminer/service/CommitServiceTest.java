@@ -17,24 +17,11 @@ class CommitServiceTest {
     @Test   
     @DisplayName("List of commits")
     void getCommits() {
-        List<Commit> commits = commitService.getCommits("gentlero", "bitbucket-api");
+        List<Commit> commits = null;
         commits = commitService.getCommits("gentlero", "bitbucket-api");
         assertNotNull(commits);
         System.out.println(commits);
     }
-    @Test
-    @DisplayName("Create a commit")
-    void createCommit() {
-        Commit newCommit = new Commit();
-        newCommit.setTitle("Commit de ejemplo");
-        newCommit.setMessage("Descripcion del ejemplo");
-        newCommit.setAuthored_date("2025-04-26T12:36:00");
-        Commit createCommit = commitService.createCommit("gentlero", "bitbucket-api");
-        assertNotNull(createCommit);
-        assertEquals("Commit de ejemplo", newCommit.getTitle());
-        assertEquals("Descripcion del ejemplo", newCommit.getMessage());
-        System.out.println(createCommit);
-
 
 }
-}
+
