@@ -29,7 +29,8 @@ public class Transformer {
         for (Commit commit : commits) {
             CommitGitMiner newCommit = new CommitGitMiner();
             newCommit.setId(commit.id);
-            newCommit.setTitle(commit.message.split("\n")[0]); // Primera línea como título
+            String title = commit.message != null ? commit.message.split("\n")[0] : "";
+            newCommit.setTitle(title);
             newCommit.setMessage(commit.message);
             newCommit.setAuthor_name(commit.author.getAuthorName());
             newCommit.setAuthor_email(commit.author.getAuthorEmail());
@@ -40,7 +41,7 @@ public class Transformer {
         }
         projectGitMiner.setCommits(commitList);
 
-        List<IssueGitMiner> issueList = new ArrayList<IssueGitMiner>();
+        List<IssueGitMiner> issueList = new ArrayList<>();
 
         for (Issue issue : issues) {
             IssueGitMiner newIssue = new IssueGitMiner();
