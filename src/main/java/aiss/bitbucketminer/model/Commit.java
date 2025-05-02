@@ -5,6 +5,7 @@ package aiss.bitbucketminer.model;
 import aiss.bitbucketminer.model.auxiliar.*;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
 
 import java.util.Map;
 
@@ -23,8 +24,54 @@ public class Commit {
     private Author author;
     @JsonProperty("links")
     private Links links;
+    @JsonProperty("values") // Lista de commits
+    private List<Commit> values;
 
-    @Override
+    // Otros campos opcionales como paginación: "pagelen", "next", "previous".
+    @JsonProperty("pagelen")
+    private Integer pageLen;
+
+    @JsonProperty("next")
+    private String nextPage;
+
+    @JsonProperty("previous")
+    private String previousPage;
+
+    public List<Commit> getValues() {
+        return values;
+    }
+
+    public void setValues(List<Commit> values) {
+        this.values = values;
+    }
+
+    public Integer getPageLen() {
+        return pageLen;
+    }
+
+    public void setPageLen(Integer pageLen) {
+        this.pageLen = pageLen;
+    }
+
+    public String getNextPage() {
+        return nextPage;
+    }
+
+    public void setNextPage(String nextPage) {
+        this.nextPage = nextPage;
+    }
+
+    public String getPreviousPage() {
+        return previousPage;
+    }
+
+    public void setPreviousPage(String previousPage) {
+        this.previousPage = previousPage;
+    }
+
+
+
+@Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append(Commit.class.getName()).append('@').append(Integer.toHexString(System.identityHashCode(this))).append('[');
