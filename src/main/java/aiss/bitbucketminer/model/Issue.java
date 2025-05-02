@@ -4,31 +4,33 @@ import aiss.bitbucketminer.model.auxiliar.Content;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.List;
+
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Issue {
 
     @JsonProperty("id")
-    private Integer id;
+    public Integer id;
     @JsonProperty("title")
-    private String title;
+    public String title;
     @JsonProperty("content")
-    private Content description;
+    public Content description;
     @JsonProperty("state")
-    private String state;
+    public String state;
     @JsonProperty("created_on")
-    private String createdAt;
+    public String createdAt;
     @JsonProperty("updated_on")
-    private String updatedAt;
+    public String updatedAt;
     @JsonProperty("votes")
-    private Integer votes;
+    public Integer votes;
     @JsonProperty("kind")
-    private String labels;
+    public String labels;
     @JsonProperty("reporter")
-    private User author;
+    public User author;
     @JsonProperty("assignee")
-    private User assignee;
-    //@JsonProperty("comments")
-    //private List<Comment> comments;
+    public User assignee;
+    @JsonProperty("comments")
+    public List<Comment> comments;
 
 
     @Override

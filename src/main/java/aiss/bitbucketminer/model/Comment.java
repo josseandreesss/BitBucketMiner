@@ -9,22 +9,22 @@ import java.util.List;
 public class Comment {
 
     @JsonProperty("id")
-    private Integer id;
+    public Integer id;
 
     @JsonProperty("content")
-    private Content content;
+    public Content content;
 
     @JsonProperty("created_on")
-    private String createdAt;
+    public String createdAt;
 
     @JsonProperty("updated_on")
-    private String updatedAt;
+    public String updatedAt;
 
     @JsonProperty("author")
-    private User author;
+    public User author;
 
     @JsonProperty("values")
-    private List<Comment> values;
+    public List<Comment> values;
 
     public List<Comment> getValues() {
         return values;

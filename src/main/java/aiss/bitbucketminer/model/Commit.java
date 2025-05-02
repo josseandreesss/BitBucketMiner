@@ -13,19 +13,19 @@ import java.util.Map;
 public class Commit {
 
     @JsonProperty("hash")
-    private String id;
+    public String id;
     @JsonProperty("title")
-    private String title;
+    public String title;
     @JsonProperty("date")
-    private String authored_date;
+    public String authored_date;
     @JsonProperty("message")
-    private String message;
+    public String message;
     @JsonProperty("author")
-    private Author author;
+    public Author author;
     @JsonProperty("links")
-    private Links links;
+    public Links links;
     @JsonProperty("values") // Lista de commits
-    private List<Commit> values;
+    public List<Commit> values;
 
     // Otros campos opcionales como paginación: "pagelen", "next", "previous".
     @JsonProperty("pagelen")
@@ -68,7 +68,6 @@ public class Commit {
     public void setPreviousPage(String previousPage) {
         this.previousPage = previousPage;
     }
-
 
 
 @Override

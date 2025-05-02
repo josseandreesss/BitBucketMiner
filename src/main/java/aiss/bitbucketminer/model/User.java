@@ -11,44 +11,14 @@ import java.util.Map;
 public class User {
 
     @JsonProperty("display_name")
-    private String name;
+    public String name;
     @JsonProperty("uuid")
-    private String id;  //id
+    public String id;  //id
     @JsonProperty("nickname")
-    private String username;
+    public String username;
     @JsonProperty("links")
-    private Links links;
+    public Links links;
 
-
-    @JsonProperty("display_name")
-    public String getName() {
-        return name;
-    }
-
-    @JsonProperty("display_name")
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    @JsonProperty("uuid")
-    public String getId() {
-        return id;
-    }
-
-    @JsonProperty("uuid")
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    @JsonProperty("nickname")
-    public String getUsername() {
-        return username;
-    }
-
-    @JsonProperty("nickname")
-    public void setUsername(String username) {
-        this.username = username;
-    }
 
     public String getAvatar_url() {
         return links != null && links.getAvatar() != null ? links.getAvatar().getHref() : null;
@@ -57,6 +27,7 @@ public class User {
     public String getWeb_url() {
         return links != null && links.getHtml() != null ? links.getHtml().getHref() : null;
     }
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();

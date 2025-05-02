@@ -1,5 +1,6 @@
 package aiss.bitbucketminer.model;
 
+import aiss.bitbucketminer.model.gitMiner.IssueGitMiner;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
