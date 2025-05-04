@@ -50,7 +50,7 @@ public class Transformer {
             newIssue.setState(issue.state);
             newIssue.setCreated_at(issue.createdAt);
             newIssue.setUpdated_at(issue.updatedAt);
-            if ( !issue.state.equals("new") && !issue.state.equals("open")) {
+            if ( issue.state.equals("closed")) {
                 newIssue.setClosed_at(issue.updatedAt);
             } else {
                 newIssue.setClosed_at(null);
