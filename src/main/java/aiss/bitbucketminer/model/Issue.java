@@ -25,7 +25,7 @@ public class Issue {
     @JsonProperty("votes")
     public Integer votes;
     @JsonProperty("kind")
-    public String labels;
+    public String label;
     @JsonProperty("reporter")
     public User author;
     @JsonProperty("assignee")
@@ -64,6 +64,10 @@ public class Issue {
         sb.append("votes");
         sb.append('=');
         sb.append(((this.votes == null)?"<null>":this.votes));
+        sb.append(',');
+        sb.append("label");
+        sb.append('=');
+        sb.append(((this.label == null)?"<null>":this.label));
         sb.append(',');
         sb.append("author");
         sb.append('=');

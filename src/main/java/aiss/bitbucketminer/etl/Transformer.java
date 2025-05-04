@@ -50,8 +50,15 @@ public class Transformer {
             newIssue.setState(issue.state);
             newIssue.setCreated_at(issue.createdAt);
             newIssue.setUpdated_at(issue.updatedAt);
-            newIssue.setClosed_at(null);   //NO EXISTE
-            newIssue.setLabels(null);      //HAY QUE MIRAR COMO SE PONE
+            if ( !issue.state.equals("new") && !issue.state.equals("open")) {
+                newIssue.setClosed_at(issue.updatedAt);
+            } else {
+                newIssue.setClosed_at(null);
+            }
+            List<String> labels = new ArrayList<>();
+            if (issue.label != null) labels.add(issue.label);
+
+            newIssue.setLabels(labels);
             newIssue.setVotes(issue.votes);
 
             User author = authorIssue.get(issue);
