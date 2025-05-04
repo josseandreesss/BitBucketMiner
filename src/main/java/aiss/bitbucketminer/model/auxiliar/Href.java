@@ -13,10 +13,6 @@ public class Href {
         return href;
     }
 
-    public void setHref(String href) {
-        this.href = href;
-    }
-
 
     @Override
     public String toString() {
@@ -25,8 +21,6 @@ public class Href {
         sb.append("href");
         sb.append('=');
         sb.append(((this.href == null)?"<null>":this.href));
-
-
         if (sb.charAt((sb.length()- 1)) == ',') {
             sb.setCharAt((sb.length()- 1), ']');
         } else {
