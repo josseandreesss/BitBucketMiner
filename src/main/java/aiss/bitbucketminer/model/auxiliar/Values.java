@@ -1,5 +1,6 @@
 package aiss.bitbucketminer.model.auxiliar;
 
+import aiss.bitbucketminer.model.Commit;
 import aiss.bitbucketminer.model.Issue;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -12,4 +13,7 @@ public class Values<T> {
     @JsonProperty("values")
     private List<T> values;
 
+    public List<T> getValues() {
+        return values;
+    }
 }

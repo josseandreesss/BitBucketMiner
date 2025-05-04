@@ -1,9 +1,9 @@
 package aiss.bitbucketminer.model;
 
 import aiss.bitbucketminer.model.auxiliar.Content;
+import aiss.bitbucketminer.model.auxiliar.Values;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import org.hibernate.sql.ast.tree.insert.Values;
 
 import java.util.List;
 
@@ -26,11 +26,8 @@ public class Comment {
     public User user;
 
     @JsonProperty("values")
-    public List<Comment> values;
+    public Values values;
 
-    public List<Comment> getValues() {
-        return values;
-    }
 
 
 

@@ -21,8 +21,8 @@ public class IssueService {
 
     public List<Issue> getIssues(String workspace, String repo, String nIssues, String maxPages) {
         String uri = baseUri + "/" + workspace + "/" + repo + "/issues?pagelen=" +nIssues + "&page=" + maxPages;
-        ResponseEntity<Issue> response = restTemplate.exchange(uri, HttpMethod.GET, null , Issue.class);
-        Issue issues = response.getBody();
+        ResponseEntity<Values> response = restTemplate.exchange(uri, HttpMethod.GET, null , Values.class);
+        Values issues = response.getBody();
         return issues.getValues();
     }
 }

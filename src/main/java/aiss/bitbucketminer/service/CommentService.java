@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Objects;
 
 import aiss.bitbucketminer.model.Commit;
+import aiss.bitbucketminer.model.auxiliar.Values;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpMethod;
@@ -23,8 +24,8 @@ public class CommentService {
 
     public List<Comment> getComments(String workspace, String repo, Integer issueId) {
         String uri = baseUri + "/" + workspace + "/" + repo + "/issues" + "/" + issueId + "/comments";
-        ResponseEntity<Comment> response = restTemplate.exchange(uri, HttpMethod.GET, null, Comment.class);
-        Comment commentsList = response.getBody();
+        ResponseEntity<Values> response = restTemplate.exchange(uri, HttpMethod.GET, null, Values.class);
+        Values commentsList = response.getBody();
         return commentsList.getValues();
     }
 

@@ -2,6 +2,7 @@ package aiss.bitbucketminer.service;
 
 import java.util.List;
 
+import aiss.bitbucketminer.model.auxiliar.Values;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -22,8 +23,8 @@ public class CommitService {
 
     public List<Commit> getCommits(String workspace, String repo, String nCommits, String maxPage) {
         String uri = baseUri + "/" + workspace + "/"+ repo + "/commits?pagelen=" + nCommits + "&page=" + maxPage;
-        ResponseEntity<Commit> response = restTemplate.exchange(uri, HttpMethod.GET, null, Commit.class);
-        Commit commits = response.getBody();
+        ResponseEntity<Values> response = restTemplate.exchange(uri, HttpMethod.GET, null, Values.class);
+        Values commits = response.getBody();
         return commits.getValues();
     }
 }

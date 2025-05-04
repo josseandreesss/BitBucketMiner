@@ -23,16 +23,9 @@ public class Commit {
     @JsonProperty("links")
     public Links links;
     @JsonProperty("values") // Lista de commits
-    public List<Commit> values;
+    public Values values;
 
 
-    public List<Commit> getValues() {
-        return values;
-    }
-
-    public void setValues(List<Commit> values) {
-        this.values = values;
-    }
 
 
     @Override

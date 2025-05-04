@@ -2,6 +2,7 @@ package aiss.bitbucketminer.model;
 
 import aiss.bitbucketminer.model.auxiliar.Content;
 import aiss.bitbucketminer.model.auxiliar.Links;
+import aiss.bitbucketminer.model.auxiliar.Values;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -33,11 +34,8 @@ public class Issue {
     @JsonProperty("links")
     public Links links;
     @JsonProperty("values")
-    private List<Issue> values;
+    private Values values;
 
-    public List<Issue> getValues() {
-        return values;
-    }
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
