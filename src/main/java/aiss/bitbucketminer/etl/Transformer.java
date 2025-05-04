@@ -55,7 +55,8 @@ public class Transformer {
             IssueGitMiner newIssue = new IssueGitMiner();
             newIssue.setId(issue.id.toString());
             newIssue.setTitle(issue.title);
-            newIssue.setDescription(issue.description.getRaw());
+            String description = issue.description.getRaw().replace("\r", "").replace("\n", "");
+            newIssue.setDescription(description);
             newIssue.setState(issue.state);
             newIssue.setCreated_at(issue.createdAt);
             newIssue.setUpdated_at(issue.updatedAt);
@@ -105,7 +106,8 @@ public class Transformer {
                     CommentGitMiner newComment = new CommentGitMiner();
 
                     newComment.setId(commentBit.id.toString());
-                    newComment.setBody(commentBit.content.getRaw());
+                    String body = commentBit.content.getRaw().replace("\n", "")
+                    newComment.setBody(body);
                     newComment.setCreated_at(commentBit.createdAt);
                     newComment.setUpdated_at(commentBit.updatedAt);
 
