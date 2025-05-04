@@ -21,24 +21,12 @@ public class Links {
         return avatar;
     }
 
-    public void setAvatar(Href avatar) {
-        this.avatar = avatar;
-    }
-
     public Href getHtml() {
         return html;
     }
 
-    public void setHtml(Href html) {
-        this.html = html;
-    }
-
     public Href getComments() {
         return comments;
-    }
-
-    public void setComments(Href comments) {
-        this.comments = comments;
     }
 
 
