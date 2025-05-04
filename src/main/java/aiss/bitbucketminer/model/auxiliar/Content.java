@@ -13,10 +13,6 @@ public class Content {
         return raw;
     }
 
-    public void setRaw(String raw) {
-        this.raw = raw;
-    }
-
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();

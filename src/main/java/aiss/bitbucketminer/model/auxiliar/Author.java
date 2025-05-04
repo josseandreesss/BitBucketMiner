@@ -15,10 +15,6 @@ public class Author {
         return raw;
     }
 
-    @JsonProperty("raw")
-    public void setRaw(String raw) {
-        this.raw = raw;
-    }
 
     public String getAuthorName() {
         if(raw != null && raw.contains("<")) {
