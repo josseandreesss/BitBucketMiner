@@ -10,7 +10,7 @@ import java.util.Map;
 
 public class Transformer {
     public static ProjectGitMiner toProject(
-            Repository project,
+            Repository repo,
             List<Commit> commits,
             List<Issue> issues,
             Map<Issue, List<Pair<Comment, User>>> issueComments,
@@ -19,9 +19,9 @@ public class Transformer {
 
         ProjectGitMiner projectGitMiner = new ProjectGitMiner();
 
-        projectGitMiner.setId(project.getid());
-        projectGitMiner.setName(project.getName());
-        projectGitMiner.setWeb_url(project.getLinks().getHtml().getHref());
+        projectGitMiner.setId(repo.getid());
+        projectGitMiner.setName(repo.getName());
+        projectGitMiner.setWeb_url(repo.getLinks().getHtml().getHref());
 
         List<CommitGitMiner> commitList = new ArrayList<>();
 
