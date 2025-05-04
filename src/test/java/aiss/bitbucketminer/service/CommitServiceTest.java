@@ -19,12 +19,16 @@ class CommitServiceTest {
     String workspace;
     @Value("${repo_exp}")
     String repo;
+    @Value("${nCommits}")
+    String nCommits;
+    @Value("${maxPages}")
+    String maxPages;
 
     @Test   
     @DisplayName("List of commits")
     void getCommits() {
         List<Commit> commits = new ArrayList<>();
-        commits = commitService.getCommits(workspace, repo);
+        commits = commitService.getCommits(workspace, repo, nCommits, maxPages);
         assertNotNull(commits);
         System.out.println(commits);
     }

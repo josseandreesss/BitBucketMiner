@@ -21,13 +21,16 @@ class IssueServiceTest {
     String workspace;
     @Value("${repo_exp}")
     String repo;
-
+    @Value("${nIssues}")
+    String nIssues;
+    @Value("${maxPages}")
+    String maxPages;
 
     @Test
     @DisplayName("List of issues")
     void getIssues() {
         List<Issue> issues = null;
-        issues = issueService.getIssues(workspace, repo);
+        issues = issueService.getIssues(workspace, repo, nIssues, maxPages);
         assertNotNull(issues);
         System.out.println(issues);
     }
