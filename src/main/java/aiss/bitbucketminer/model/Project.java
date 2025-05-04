@@ -1,5 +1,6 @@
 package aiss.bitbucketminer.model;
 
+import aiss.bitbucketminer.model.auxiliar.Links;
 import aiss.bitbucketminer.model.gitMiner.IssueGitMiner;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -9,14 +10,10 @@ import java.util.Map;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Project {
-    @JsonProperty("id")
+    @JsonProperty("uuid")
     private String id;
     @JsonProperty("name")
     private String name;
-    @JsonProperty("issues")
-    private List<Issue> issues;
-    @JsonProperty("commits")
-    private List<Commit> commits;
 
     private String web_url;
 
@@ -51,30 +48,10 @@ public class Project {
 
     public void setWeb_url(String web_url) { this.web_url = web_url; }
 
-    @JsonProperty("issues")
-    public List<Issue> getIssues() {
-        return issues;
-    }
-
-    @JsonProperty("issues")
-    public void setIssues(List<Issue> issues) {
-        this.issues = issues;
-    }
-
-    @JsonProperty("commits")
-    public List<Commit> getCommits() {
-        return commits;
-    }
-
-    @JsonProperty("commits")
-    public void setCommits(List<Commit> commits) {
-        this.commits = commits;
-    }
-
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
-        sb.append(Comment.class.getName()).append('@').append(Integer.toHexString(System.identityHashCode(this))).append('[');
+        sb.append(Project.class.getName()).append('@').append(Integer.toHexString(System.identityHashCode(this))).append('[');
         sb.append("id");
         sb.append('=');
         sb.append(((this.id == null)?"<null>":this.id));
@@ -86,15 +63,6 @@ public class Project {
         sb.append("web_url");
         sb.append('=');
         sb.append(((this.web_url == null)?"<null>":this.web_url));
-        sb.append(',');
-        sb.append("issues");
-        sb.append('=');
-        sb.append(((this.issues == null)?"<null>":this.issues));
-        sb.append(',');
-        sb.append("commits");
-        sb.append('=');
-        sb.append(((this.commits == null)?"<null>":this.commits));
-        sb.append(',');
         if (sb.charAt((sb.length()- 1)) == ',') {
             sb.setCharAt((sb.length()- 1), ']');
         } else {

@@ -16,7 +16,7 @@ public class CommentService {
     @Autowired
     RestTemplate restTemplate;
 
-    public List<Comment> getComments(String workspace, String repo, String issueId) {
+    public List<Comment> getComments(String workspace, String repo, Integer issueId) {
         String uri = "https://api.bitbucket.org/2.0/repositories/" + workspace + "/" + repo + "/issues" + "/" + issueId + "/comments";
         ResponseEntity<Comment> response = restTemplate.exchange(uri, HttpMethod.GET, null, Comment.class);
         return Objects.requireNonNull(response.getBody()).getValues();

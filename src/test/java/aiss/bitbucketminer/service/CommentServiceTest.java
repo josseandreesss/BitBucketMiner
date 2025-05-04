@@ -21,7 +21,7 @@ class CommentServiceTest {
     @DisplayName("List of comments")
     void getComments() {
         List<Comment> comments = null;
-        comments = commentService.getComments("gentlero", "bitbucket-api", "1");
+        comments = commentService.getComments("gentlero", "bitbucket-api", 1);
         assertNotNull(comments);
         System.out.println(comments);
     }

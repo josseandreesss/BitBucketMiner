@@ -2,7 +2,6 @@ package aiss.bitbucketminer.etl;
 
 import aiss.bitbucketminer.model.*;
 import aiss.bitbucketminer.model.gitMiner.*;
-import org.hibernate.dialect.function.AggregateWindowEmulationQueryTransformer;
 import org.springframework.data.util.Pair;
 
 import java.util.ArrayList;
@@ -11,7 +10,7 @@ import java.util.Map;
 
 public class Transformer {
     public static ProjectGitMiner toProject(
-            Project project,
+            Repository project,
             List<Commit> commits,
             List<Issue> issues,
             Map<Issue, List<Pair<Comment, User>>> issueComments,
@@ -20,9 +19,9 @@ public class Transformer {
 
         ProjectGitMiner projectGitMiner = new ProjectGitMiner();
 
-        projectGitMiner.setId(project.getId());
+        projectGitMiner.setId(project.getid());
         projectGitMiner.setName(project.getName());
-        projectGitMiner.setWeb_url(project.getWeb_url());
+        projectGitMiner.setWeb_url(project.getWeb_Url());
 
         List<CommitGitMiner> commitList = new ArrayList<>();
 

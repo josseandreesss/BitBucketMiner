@@ -1,5 +1,6 @@
 package aiss.bitbucketminer.model.auxiliar;
 
+import aiss.bitbucketminer.model.Repository;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -27,4 +28,5 @@ public class Links {
     public void setHtml(Href html) {
         this.html = html;
     }
+
 }

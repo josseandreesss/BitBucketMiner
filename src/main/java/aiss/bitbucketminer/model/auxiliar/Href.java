@@ -16,4 +16,8 @@ public class Href {
     public void setHref(String href) {
         this.href = href;
     }
+    @Override
+    public String toString() {
+        return href;
+    }
 }

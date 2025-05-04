@@ -70,7 +70,7 @@ public class Commit {
     }
 
 
-@Override
+    @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
         sb.append(Commit.class.getName()).append('@').append(Integer.toHexString(System.identityHashCode(this))).append('[');
