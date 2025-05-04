@@ -1,6 +1,7 @@
 package aiss.bitbucketminer.model;
 
 
+import aiss.bitbucketminer.model.auxiliar.Href;
 import aiss.bitbucketminer.model.auxiliar.Links;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -10,25 +11,12 @@ public class Repository {
     private String id;
     @JsonProperty("name")
     private String name;
+
     @JsonProperty("links")
     private Links links;
 
 
-    private String web_Url;
 
-
-    public String getWeb_Url() {
-        return (links != null && links.getHtml() != null) ? links.getHtml().getHref() : null;
-    }
-
-
-    public void setWeb_Url(String web_Url) {
-        this.web_Url = web_Url;
-    }
-    @JsonProperty("links")
-    public void setLinks(Links links) {
-        this.links = links;
-    }
 
     @JsonProperty("id")
     public String getid() {
@@ -51,6 +39,15 @@ public class Repository {
         this.name = name;
     }
 
+    @JsonProperty("links")
+    public Links getLinks() {
+        return links;
+    }
+
+    @JsonProperty("links")
+    public void setLinks (Links links) {
+        this.links = links;
+    }
 
 
     @Override
@@ -59,7 +56,7 @@ public class Repository {
         sb.append(Repository.class.getName()).append('@').append(Integer.toHexString(System.identityHashCode(this))).append('[');
         sb.append("links");
         sb.append('=');
-        sb.append((web_Url == null)?"<null>":this.web_Url);
+        sb.append((links == null)?"<null>":this.links);
         sb.append(',');
         sb.append("id");
         sb.append('=');
@@ -75,4 +72,5 @@ public class Repository {
         }
         return sb.toString();
     }
+
 }

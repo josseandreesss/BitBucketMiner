@@ -20,9 +20,6 @@ public class User {
     public Links links;
 
 
-    public String getAvatar_url() {
-        return links != null && links.getAvatar() != null ? links.getAvatar().getHref() : null;
-    }
 
     public String getWeb_url() {
         return links != null && links.getHtml() != null ? links.getHtml().getHref() : null;
@@ -43,10 +40,6 @@ public class User {
         sb.append("username");
         sb.append('=');
         sb.append(((this.username == null)?"<null>":this.username));
-        sb.append(',');
-        sb.append("avatar_url");
-        sb.append('=');
-        sb.append(((getAvatar_url() == null)?"<null>":getAvatar_url()));
         sb.append(',');
         sb.append("web_url");
         sb.append('=');

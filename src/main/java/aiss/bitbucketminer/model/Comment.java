@@ -20,7 +20,7 @@ public class Comment {
     @JsonProperty("updated_on")
     public String updatedAt;
 
-    @JsonProperty("author")
+    @JsonProperty("user")
     public User author;
 
     @JsonProperty("values")
