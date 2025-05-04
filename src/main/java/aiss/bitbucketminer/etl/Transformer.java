@@ -61,6 +61,7 @@ public class Transformer {
                 newAuthor.setId(author.id);
                 newAuthor.setUsername(author.username);
                 newAuthor.setName(author.name);
+                newAuthor.setAvatar_url(author.links.getAvatar().getHref());
                 newAuthor.setWeb_url(author.links.getHtml().getHref());
 
                 newIssue.setAuthor(newAuthor);
@@ -71,6 +72,7 @@ public class Transformer {
                 newAssignee.setId(assignee.id);
                 newAssignee.setUsername(assignee.username);
                 newAssignee.setName(assignee.name);
+                newAssignee.setAvatar_url(assignee.links.getAvatar().getHref());
                 newAssignee.setWeb_url(assignee.links.getHtml().getHref());
 
                 newIssue.setAssignee(newAssignee);
@@ -96,6 +98,7 @@ public class Transformer {
                     authorComment.setId(authorCommentBit.id);
                     authorComment.setUsername(authorCommentBit.username);
                     authorComment.setName(authorCommentBit.name);
+                    authorComment.setAvatar_url(authorCommentBit.links.getAvatar().getHref());
                     authorComment.setWeb_url(authorCommentBit.links.getHtml().getHref());
 
                     newComment.setAuthor(authorComment);

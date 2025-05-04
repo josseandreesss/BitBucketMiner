@@ -7,8 +7,19 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Links {
 
+    @JsonProperty("avatar")
+    private Href avatar;
+
     @JsonProperty("html")
     private Href html;
+
+    public Href getAvatar() {
+        return avatar;
+    }
+
+    public void setAvatar(Href avatar) {
+        this.avatar = avatar;
+    }
 
     public Href getHtml() {
         return html;
@@ -25,6 +36,10 @@ public class Links {
         sb.append("html");
         sb.append('=');
         sb.append(((this.html == null)?"<null>":this.html));
+        sb.append(",");
+        sb.append("avatar");
+        sb.append('=');
+        sb.append(((this.avatar == null)?"<null>":this.avatar));
 
 
         if (sb.charAt((sb.length()- 1)) == ',') {
