@@ -20,8 +20,8 @@ public class CommitService {
     @Value("${baseUri}")
     String baseUri;
 
-    public List<Commit> getCommits(String workspace, String repo) {
-        String uri = baseUri + "/" + workspace + "/"+ repo + "/commits";
+    public List<Commit> getCommits(String workspace, String repo, String nCommits, String maxPage) {
+        String uri = baseUri + "/" + workspace + "/"+ repo + "/commits?pagelen=" + nCommits + "&page=" + maxPage;
         ResponseEntity<Commit> response = restTemplate.exchange(uri, HttpMethod.GET, null, Commit.class);
         Commit commits = response.getBody();
         return commits.getValues();

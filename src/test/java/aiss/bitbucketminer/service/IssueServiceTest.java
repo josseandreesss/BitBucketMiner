@@ -22,6 +22,7 @@ class IssueServiceTest {
     @Value("${repo_exp}")
     String repo;
 
+
     @Test
     @DisplayName("List of issues")
     void getIssues() {

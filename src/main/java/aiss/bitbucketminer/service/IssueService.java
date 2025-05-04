@@ -19,8 +19,8 @@ public class IssueService {
     @Value("${baseUri}")
     String baseUri;
 
-    public List<Issue> getIssues(String workspace, String repo) {
-        String uri = baseUri + "/" + workspace + "/" + repo + "/issues";
+    public List<Issue> getIssues(String workspace, String repo, String nIssues, String maxPages) {
+        String uri = baseUri + "/" + workspace + "/" + repo + "/issues?pagelen=" +nIssues + "&page=" + maxPages;
         ResponseEntity<Issue> response = restTemplate.exchange(uri, HttpMethod.GET, null , Issue.class);
         Issue issues = response.getBody();
         return issues.getValues();
