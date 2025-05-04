@@ -28,9 +28,18 @@ public class Transformer {
         for (Commit commit : commits) {
             CommitGitMiner newCommit = new CommitGitMiner();
             newCommit.setId(commit.id);
-            String message = commit.message != null ? commit.message.split("\n")[0] : "";
-            newCommit.setTitle(commit.title);
-            newCommit.setMessage(message);
+
+            if (commit.message != null && !commit.message.isEmpty()) {
+                String[] parts = commit.message.split("\n", 2); // titulo /n/n message /n message...
+                String title = parts[0];
+                String message = parts[1].replace("\n", "");
+                newCommit.setTitle(title);
+                newCommit.setMessage(message);
+            } else {
+                newCommit.setTitle("");
+                newCommit.setMessage("");
+            }
+
             newCommit.setAuthor_name(commit.author.getAuthorName());
             newCommit.setAuthor_email(commit.author.getAuthorEmail());
             newCommit.setAuthored_date(commit.authored_date);

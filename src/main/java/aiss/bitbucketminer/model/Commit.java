@@ -14,8 +14,6 @@ public class Commit {
 
     @JsonProperty("hash")
     public String id;
-    @JsonProperty("title")
-    public String title;
     @JsonProperty("date")
     public String authored_date;
     @JsonProperty("message")
@@ -37,7 +35,6 @@ public class Commit {
     }
 
 
-
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
@@ -45,10 +42,6 @@ public class Commit {
         sb.append("id");
         sb.append('=');
         sb.append(((this.id == null)?"<null>":this.id));
-        sb.append(',');
-        sb.append("title");
-        sb.append('=');
-        sb.append(((this.title == null)?"<null>":this.title));
         sb.append(',');
         sb.append("date");
         sb.append('=');
