@@ -1,6 +1,7 @@
 package aiss.bitbucketminer.model;
 
 import aiss.bitbucketminer.model.auxiliar.Content;
+import aiss.bitbucketminer.model.auxiliar.Links;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -29,9 +30,8 @@ public class Issue {
     public User author;
     @JsonProperty("assignee")
     public User assignee;
-    @JsonProperty("comments")
-    public List<Comment> comments;
-
+    @JsonProperty("links")
+    public Links links;
 
     @Override
     public String toString() {
@@ -73,16 +73,16 @@ public class Issue {
         sb.append('=');
         sb.append(((this.assignee == null)?"<null>":this.assignee));
         sb.append(',');
-        //sb.append("comments");
-        //sb.append('=');
-        //sb.append(((this.comments == null)?"<null>":this.comments));
-        //sb.append(',');
+        sb.append("comments");
+        sb.append('=');
+        sb.append(((links.getComments().getHref() == null)?"<null>": links.getComments().getHref()));
+        sb.append(',');
         if (sb.charAt((sb.length()- 1)) == ',') {
             sb.setCharAt((sb.length()- 1), ']');
         } else {
             sb.append(']');
         }
         return sb.toString();
-        }
+    }
 
 }

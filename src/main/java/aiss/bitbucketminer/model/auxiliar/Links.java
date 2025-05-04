@@ -13,6 +13,10 @@ public class Links {
     @JsonProperty("html")
     private Href html;
 
+    @JsonProperty("comments")
+    private Href comments;
+
+
     public Href getAvatar() {
         return avatar;
     }
@@ -29,6 +33,15 @@ public class Links {
         this.html = html;
     }
 
+    public Href getComments() {
+        return comments;
+    }
+
+    public void setComments(Href comments) {
+        this.comments = comments;
+    }
+
+
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
@@ -40,6 +53,10 @@ public class Links {
         sb.append("avatar");
         sb.append('=');
         sb.append(((this.avatar == null)?"<null>":this.avatar));
+        sb.append(",");
+        sb.append("comments");
+        sb.append('=');
+        sb.append(((this.comments == null)?"<null>":this.comments));
 
 
         if (sb.charAt((sb.length()- 1)) == ',') {
