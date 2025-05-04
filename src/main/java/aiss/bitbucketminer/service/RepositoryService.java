@@ -17,7 +17,7 @@ public class RepositoryService {
     String baseUri;
 
     public  Repository getRepository(String workspace, String repo) {
-        String uri = baseUri + "/repositories" + "/" + workspace  + "/" + repo;  // URL de la API
+        String uri = baseUri + "/" + workspace  + "/" + repo;
         Repository repository = restTemplate.getForObject(uri, Repository.class);
         return repository;
     }

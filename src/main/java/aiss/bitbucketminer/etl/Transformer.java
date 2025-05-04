@@ -28,9 +28,9 @@ public class Transformer {
         for (Commit commit : commits) {
             CommitGitMiner newCommit = new CommitGitMiner();
             newCommit.setId(commit.id);
-            String title = commit.message != null ? commit.message.split("\n")[0] : "";
-            newCommit.setTitle(title);
-            newCommit.setMessage(commit.message);
+            String message = commit.message != null ? commit.message.split("\n")[0] : "";
+            newCommit.setTitle(commit.title);
+            newCommit.setMessage(message);
             newCommit.setAuthor_name(commit.author.getAuthorName());
             newCommit.setAuthor_email(commit.author.getAuthorEmail());
             newCommit.setAuthored_date(commit.authored_date);

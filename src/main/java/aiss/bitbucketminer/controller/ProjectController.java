@@ -58,7 +58,7 @@ public class ProjectController {
             List<Pair<Comment,User>> comentariosConAutor=new ArrayList<Pair<Comment,User>>();
             if(!comentarios.isEmpty()){
                 for(Comment comentario:comentarios){
-                    User u= comentario.author;
+                    User u= comentario.user;
                     Pair<Comment,User> pair =Pair.of(comentario,u);
                     comentariosConAutor.add(pair);
                 }

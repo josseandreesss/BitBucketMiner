@@ -1,7 +1,9 @@
 package aiss.bitbucketminer.model;
 
+import aiss.bitbucketminer.model.auxiliar.Content;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import org.hibernate.sql.ast.tree.insert.Values;
 
 import java.util.List;
 
@@ -21,7 +23,7 @@ public class Comment {
     public String updatedAt;
 
     @JsonProperty("user")
-    public User author;
+    public User user;
 
     @JsonProperty("values")
     public List<Comment> values;
@@ -30,9 +32,6 @@ public class Comment {
         return values;
     }
 
-    public void setValues(List<Comment> values) {
-        this.values = values;
-    }
 
 
 
@@ -56,9 +55,9 @@ public class Comment {
         sb.append('=');
         sb.append(((this.updatedAt == null) ? "<null>" : this.updatedAt));
         sb.append(',');
-        sb.append("author");
+        sb.append("user");
         sb.append('=');
-        sb.append(((this.author == null) ? "<null>" : this.author));
+        sb.append(((this.user == null) ? "<null>" : this.user));
         sb.append(',');
         if (sb.charAt((sb.length() - 1)) == ',') {
             sb.setCharAt((sb.length() - 1), ']');
@@ -66,26 +65,5 @@ public class Comment {
             sb.append(']');
         }
         return sb.toString();
-    }
-
-    // Clase interna para manejar el contenido del comentario
-    @JsonIgnoreProperties(ignoreUnknown = true)
-    public static class Content {
-        @JsonProperty("raw")
-        private String raw;
-
-        @Override
-        public String toString() {
-            return raw; // Para representar el contenido en texto sin formato
-        }
-
-        // Getters y setters
-        public String getRaw() {
-            return raw;
-        }
-
-        public void setRaw(String raw) {
-            this.raw = raw;
-        }
     }
 }

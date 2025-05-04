@@ -7,16 +7,16 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.List;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class Value {
+public class Values<T> {
 
     @JsonProperty("values")
-    private List<Issue> values;
+    private List<T> values;
 
-    public List<Issue> getValues() {
+    public List<T> getValues() {
         return values;
     }
 
-    public void setValues(List<Issue> values) {
+    public void setValues(List<T> values) {
         this.values = values;
     }
 }

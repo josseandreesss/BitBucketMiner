@@ -32,7 +32,12 @@ public class Issue {
     public User assignee;
     @JsonProperty("links")
     public Links links;
+    @JsonProperty("values")
+    private List<Issue> values;
 
+    public List<Issue> getValues() {
+        return values;
+    }
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();

@@ -27,15 +27,6 @@ public class Commit {
     @JsonProperty("values") // Lista de commits
     public List<Commit> values;
 
-    // Otros campos opcionales como paginación: "pagelen", "next", "previous".
-    @JsonProperty("pagelen")
-    private Integer pageLen;
-
-    @JsonProperty("next")
-    private String nextPage;
-
-    @JsonProperty("previous")
-    private String previousPage;
 
     public List<Commit> getValues() {
         return values;
@@ -45,29 +36,6 @@ public class Commit {
         this.values = values;
     }
 
-    public Integer getPageLen() {
-        return pageLen;
-    }
-
-    public void setPageLen(Integer pageLen) {
-        this.pageLen = pageLen;
-    }
-
-    public String getNextPage() {
-        return nextPage;
-    }
-
-    public void setNextPage(String nextPage) {
-        this.nextPage = nextPage;
-    }
-
-    public String getPreviousPage() {
-        return previousPage;
-    }
-
-    public void setPreviousPage(String previousPage) {
-        this.previousPage = previousPage;
-    }
 
 
     @Override
@@ -77,6 +45,10 @@ public class Commit {
         sb.append("id");
         sb.append('=');
         sb.append(((this.id == null)?"<null>":this.id));
+        sb.append(',');
+        sb.append("title");
+        sb.append('=');
+        sb.append(((this.title == null)?"<null>":this.title));
         sb.append(',');
         sb.append("date");
         sb.append('=');

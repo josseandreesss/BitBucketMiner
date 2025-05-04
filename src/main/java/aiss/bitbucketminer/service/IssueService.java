@@ -1,8 +1,9 @@
 package aiss.bitbucketminer.service;
 
 import aiss.bitbucketminer.model.Issue;
-import aiss.bitbucketminer.model.auxiliar.Value;
+import aiss.bitbucketminer.model.auxiliar.Values;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -15,11 +16,14 @@ public class IssueService {
     @Autowired
     RestTemplate restTemplate;
 
+    @Value("${baseUri}")
+    String baseUri;
+
     public List<Issue> getIssues(String workspace, String repo) {
-        String uri = "https://api.bitbucket.org/2.0/repositories/" + workspace + "/" + repo + "/issues";
-        ResponseEntity<Value> response = restTemplate.exchange(uri, HttpMethod.GET, null , Value.class);
-        Value issuesList = response.getBody();
-        return issuesList.getValues();
+        String uri = baseUri + "/" + workspace + "/" + repo + "/issues";
+        ResponseEntity<Issue> response = restTemplate.exchange(uri, HttpMethod.GET, null , Issue.class);
+        Issue issues = response.getBody();
+        return issues.getValues();
     }
 }
 
