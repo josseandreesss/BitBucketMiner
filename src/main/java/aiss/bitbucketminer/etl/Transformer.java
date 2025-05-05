@@ -106,7 +106,7 @@ public class Transformer {
                     CommentGitMiner newComment = new CommentGitMiner();
 
                     newComment.setId(commentBit.id.toString());
-                    String body = commentBit.content.getRaw().replace("\n", "");
+                    String body = commentBit.content.getRaw() != null ? commentBit.content.getRaw().replace("\n", "") : null;
                     newComment.setBody(body);
                     newComment.setCreated_at(commentBit.createdAt);
                     newComment.setUpdated_at(commentBit.updatedAt);
