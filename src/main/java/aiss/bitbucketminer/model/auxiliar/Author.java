@@ -10,12 +10,6 @@ public class Author {
     @JsonProperty("raw")
     private String raw;
 
-    @JsonProperty("raw")
-    public String getRaw() {
-        return raw;
-    }
-
-
     public String getAuthorName() {
         if(raw != null && raw.contains("<")) {
             return raw.substring(0, raw.indexOf("<")).trim();
