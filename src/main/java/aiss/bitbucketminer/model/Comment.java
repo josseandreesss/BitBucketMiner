@@ -1,11 +1,10 @@
 package aiss.bitbucketminer.model;
 
 import aiss.bitbucketminer.model.auxiliar.Content;
-import aiss.bitbucketminer.model.auxiliar.Values;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import java.util.List;
+
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Comment {
@@ -25,42 +24,15 @@ public class Comment {
     @JsonProperty("user")
     public User user;
 
-    @JsonProperty("values")
-    public Values values;
-
-
-
-
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(Comment.class.getName()).append('@').append(Integer.toHexString(System.identityHashCode(this))).append('[');
-        sb.append("id");
-        sb.append('=');
-        sb.append(((this.id == null) ? "<null>" : this.id));
-        sb.append(',');
-        sb.append("content");
-        sb.append('=');
-        sb.append(((this.content == null) ? "<null>" : this.content));
-        sb.append(',');
-        sb.append("createdAt");
-        sb.append('=');
-        sb.append(((this.createdAt == null) ? "<null>" : this.createdAt));
-        sb.append(',');
-        sb.append("updatedAt");
-        sb.append('=');
-        sb.append(((this.updatedAt == null) ? "<null>" : this.updatedAt));
-        sb.append(',');
-        sb.append("user");
-        sb.append('=');
-        sb.append(((this.user == null) ? "<null>" : this.user));
-        sb.append(',');
-        if (sb.charAt((sb.length() - 1)) == ',') {
-            sb.setCharAt((sb.length() - 1), ']');
-        } else {
-            sb.append(']');
-        }
-        return sb.toString();
+        return "Comment {\n" +
+                "  id = " + id + "\n" +
+                "  body = " + content + "\n" +
+                "  createdAt = " + createdAt + "\n" +
+                "  updatedAt = " + updatedAt + "\n" +
+                "  author  = " + user + "\n" +
+                "}";
     }
 }

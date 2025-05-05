@@ -15,18 +15,9 @@ public class Content {
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(Content.class.getName()).append('@').append(Integer.toHexString(System.identityHashCode(this))).append('[');
-        sb.append("raw");
-        sb.append('=');
-        sb.append(((this.raw == null)?"<null>":this.raw));
-        sb.append(',');
-        if (sb.charAt((sb.length()- 1)) == ',') {
-            sb.setCharAt((sb.length()- 1), ']');
-        } else {
-            sb.append(']');
-        }
-        return sb.toString();
+        return "Content {\n" +
+                " raw = " + raw + "\n" +
+                "}";
     }
 
 }

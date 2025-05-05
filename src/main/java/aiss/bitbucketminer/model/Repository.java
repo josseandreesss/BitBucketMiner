@@ -1,7 +1,6 @@
 package aiss.bitbucketminer.model;
 
 
-import aiss.bitbucketminer.model.auxiliar.Href;
 import aiss.bitbucketminer.model.auxiliar.Links;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -11,12 +10,8 @@ public class Repository {
     private String id;
     @JsonProperty("name")
     private String name;
-
     @JsonProperty("links")
     private Links links;
-
-
-
 
     @JsonProperty("id")
     public String getid() {
