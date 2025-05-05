@@ -30,9 +30,9 @@ public class Transformer {
             newCommit.setId(commit.id);
 
             if (commit.message != null && !commit.message.isEmpty()) {
-                String[] parts = commit.message.split("\n", 2); // titulo /n/n message /n message...
+                String[] parts = commit.message.split("\n", 2);
                 String title = parts[0];
-                String message = parts[1].replace("\n", "");
+                String message = parts[1];
                 newCommit.setTitle(title);
                 newCommit.setMessage(message);
             } else {
@@ -55,8 +55,7 @@ public class Transformer {
             IssueGitMiner newIssue = new IssueGitMiner();
             newIssue.setId(issue.id.toString());
             newIssue.setTitle(issue.title);
-            String description = issue.description.getRaw().replace("\r", "").replace("\n", "");
-            newIssue.setDescription(description);
+            newIssue.setDescription(issue.description.getRaw());
             newIssue.setState(issue.state);
             newIssue.setCreated_at(issue.createdAt);
             newIssue.setUpdated_at(issue.updatedAt);
@@ -106,8 +105,7 @@ public class Transformer {
                     CommentGitMiner newComment = new CommentGitMiner();
 
                     newComment.setId(commentBit.id.toString());
-                    String body = commentBit.content.getRaw() != null ? commentBit.content.getRaw().replace("\n", "") : null;
-                    newComment.setBody(body);
+                    newComment.setBody(commentBit.content.getRaw());
                     newComment.setCreated_at(commentBit.createdAt);
                     newComment.setUpdated_at(commentBit.updatedAt);
 
