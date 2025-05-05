@@ -13,7 +13,11 @@ public class Content {
         return raw;
     }
 
-    public void setRaw(String raw) {
-        this.raw = raw;
+    @Override
+    public String toString() {
+        return "Content {\n" +
+                " raw = " + raw + "\n" +
+                "}";
     }
+
 }

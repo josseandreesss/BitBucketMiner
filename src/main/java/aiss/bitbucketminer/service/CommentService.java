@@ -3,7 +3,11 @@ package aiss.bitbucketminer.service;
 import java.util.List;
 import java.util.Objects;
 
+import aiss.bitbucketminer.model.Commit;
+import aiss.bitbucketminer.model.auxiliar.Values;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -16,10 +20,14 @@ public class CommentService {
     @Autowired
     RestTemplate restTemplate;
 
-    public List<Comment> getComments(String workspace, String repo, String issueId) {
-        String uri = "https://api.bitbucket.org/2.0/repositories/" + workspace + "/" + repo + "/issues" + "/" + issueId + "/comments";
-        ResponseEntity<Comment> response = restTemplate.exchange(uri, HttpMethod.GET, null, Comment.class);
-        return Objects.requireNonNull(response.getBody()).getValues();
+    @Value("${baseUri}")
+    String baseUri;
+
+    public List<Comment> getComments(String workspace, String repo, Integer issueId) {
+        String uri = baseUri + "/" + workspace + "/" + repo + "/issues" + "/" + issueId + "/comments";
+        ResponseEntity<Values<Comment>> response = restTemplate.exchange(uri, HttpMethod.GET, null, new ParameterizedTypeReference<Values<Comment>>() {});
+        Values<Comment> comments = response.getBody();
+        return comments != null ? comments.getValues() : List.of();
     }
 
 

@@ -2,7 +2,6 @@ package aiss.bitbucketminer.etl;
 
 import aiss.bitbucketminer.model.*;
 import aiss.bitbucketminer.model.gitMiner.*;
-import org.hibernate.dialect.function.AggregateWindowEmulationQueryTransformer;
 import org.springframework.data.util.Pair;
 
 import java.util.ArrayList;
@@ -11,7 +10,7 @@ import java.util.Map;
 
 public class Transformer {
     public static ProjectGitMiner toProject(
-            Project project,
+            Repository repo,
             List<Commit> commits,
             List<Issue> issues,
             Map<Issue, List<Pair<Comment, User>>> issueComments,
@@ -20,18 +19,27 @@ public class Transformer {
 
         ProjectGitMiner projectGitMiner = new ProjectGitMiner();
 
-        projectGitMiner.setId(project.getId());
-        projectGitMiner.setName(project.getName());
-        projectGitMiner.setWeb_url(project.getWeb_url());
+        projectGitMiner.setId(repo.getid());
+        projectGitMiner.setName(repo.getName());
+        projectGitMiner.setWeb_url(repo.getLinks().getHtml().getHref());
 
         List<CommitGitMiner> commitList = new ArrayList<>();
 
         for (Commit commit : commits) {
             CommitGitMiner newCommit = new CommitGitMiner();
             newCommit.setId(commit.id);
-            String title = commit.message != null ? commit.message.split("\n")[0] : "";
-            newCommit.setTitle(title);
-            newCommit.setMessage(commit.message);
+
+            if (commit.message != null && !commit.message.isEmpty()) {
+                String[] parts = commit.message.split("\n", 2);
+                String title = parts[0];
+                String message = parts[1];
+                newCommit.setTitle(title);
+                newCommit.setMessage(message);
+            } else {
+                newCommit.setTitle("");
+                newCommit.setMessage("");
+            }
+
             newCommit.setAuthor_name(commit.author.getAuthorName());
             newCommit.setAuthor_email(commit.author.getAuthorEmail());
             newCommit.setAuthored_date(commit.authored_date);
@@ -51,8 +59,15 @@ public class Transformer {
             newIssue.setState(issue.state);
             newIssue.setCreated_at(issue.createdAt);
             newIssue.setUpdated_at(issue.updatedAt);
-            newIssue.setClosed_at(null);   //NO EXISTE
-            newIssue.setLabels(null);      //HAY QUE MIRAR COMO SE PONE
+            if ( issue.state.equals("closed")) {
+                newIssue.setClosed_at(issue.updatedAt);
+            } else {
+                newIssue.setClosed_at(null);
+            }
+            List<String> labels = new ArrayList<>();
+            if (issue.label != null) labels.add(issue.label);
+
+            newIssue.setLabels(labels);
             newIssue.setVotes(issue.votes);
 
             User author = authorIssue.get(issue);

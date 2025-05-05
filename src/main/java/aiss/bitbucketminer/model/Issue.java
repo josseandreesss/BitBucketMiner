@@ -1,10 +1,10 @@
 package aiss.bitbucketminer.model;
 
 import aiss.bitbucketminer.model.auxiliar.Content;
+import aiss.bitbucketminer.model.auxiliar.Links;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import java.util.List;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Issue {
@@ -24,65 +24,29 @@ public class Issue {
     @JsonProperty("votes")
     public Integer votes;
     @JsonProperty("kind")
-    public String labels;
+    public String label;
     @JsonProperty("reporter")
     public User author;
     @JsonProperty("assignee")
     public User assignee;
-    @JsonProperty("comments")
-    public List<Comment> comments;
-
+    @JsonProperty("links")
+    public Links links;
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(Issue.class.getName()).append('@').append(Integer.toHexString(System.identityHashCode(this))).append('[');
-        sb.append("id");
-        sb.append('=');
-        sb.append(((this.id == null)?"<null>":this.id));
-        sb.append(',');
-        sb.append("title");
-        sb.append('=');
-        sb.append(((this.title == null)?"<null>":this.title));
-        sb.append(',');
-        sb.append("description");
-        sb.append('=');
-        sb.append(((this.description == null)?"<null>":this.description));
-        sb.append(',');
-        sb.append("state");
-        sb.append('=');
-        sb.append(((this.state == null)?"<null>":this.state));
-        sb.append(',');
-        sb.append("createdAt");
-        sb.append('=');
-        sb.append(((this.createdAt == null)?"<null>":this.createdAt));
-        sb.append(',');
-        sb.append("updatedAt");
-        sb.append('=');
-        sb.append(((this.updatedAt == null)?"<null>":this.updatedAt));
-        sb.append(',');
-        sb.append("votes");
-        sb.append('=');
-        sb.append(((this.votes == null)?"<null>":this.votes));
-        sb.append(',');
-        sb.append("author");
-        sb.append('=');
-        sb.append(((this.author == null)?"<null>":this.author));
-        sb.append(',');
-        sb.append("assignee");
-        sb.append('=');
-        sb.append(((this.assignee == null)?"<null>":this.assignee));
-        sb.append(',');
-        //sb.append("comments");
-        //sb.append('=');
-        //sb.append(((this.comments == null)?"<null>":this.comments));
-        //sb.append(',');
-        if (sb.charAt((sb.length()- 1)) == ',') {
-            sb.setCharAt((sb.length()- 1), ']');
-        } else {
-            sb.append(']');
-        }
-        return sb.toString();
-        }
+        return "Issue {\n" +
+                "  id = " + id + "\n" +
+                "  title = " +  title + "\n" +
+                "  description = " + description + "\n" +
+                "  state = " + state + "\n" +
+                "  createdAt = " + createdAt + "\n" +
+                "  updatedAt = " + updatedAt + "\n" +
+                "  votes = " + votes + "\n" +
+                "  label = " + label + "\n" +
+                "  author = " + author + "\n" +
+                "  assignee = " + assignee + "\n" +
+                "  comments = " + links.getComments().getHref() + "\n" +
+                "}";
+    }
 
 }
