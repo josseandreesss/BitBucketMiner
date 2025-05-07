@@ -9,6 +9,7 @@ import org.springframework.data.util.Pair;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.ArrayList;
@@ -34,8 +35,8 @@ public class ProjectController {
     private String nIssues;
     @Value("${maxPages}")
     private String maxPages;
-    @GetMapping("/{workspace}/{repo_slug}")
-    public ProjectGitMiner getProject(@PathVariable String workspace, @PathVariable String repo_slug,  @RequestParam(required = false)  String nCommits, @RequestParam(required = false)  String nIssues, @RequestParam(required = false)  String maxPages) {
+    @GetMapping("/{workspace}/{repo}")
+    public ProjectGitMiner getProject(@PathVariable String workspace, @PathVariable String repo,  @RequestParam(required = false)  String nCommits, @RequestParam(required = false)  String nIssues, @RequestParam(required = false)  String maxPages) {
         if (nCommits == null) {
             nCommits = this.nCommits;
         }
@@ -45,11 +46,11 @@ public class ProjectController {
         if (maxPages == null) {
             maxPages = this.maxPages;
         }
-        ProjectGitMiner project = getProjectFromAPI(workspace,repo_slug, nCommits,nIssues,maxPages);
+        ProjectGitMiner project = getProjectFromAPI(workspace,repo, nCommits,nIssues,maxPages);
         return project;
     }
 
-    @PostMapping("/{workspace}/{repo_slug}")
+    @PostMapping("/{workspace}/{repo}")
     @ResponseStatus(HttpStatus.CREATED)
     public ProjectGitMiner createProject(@PathVariable String workspace, @PathVariable String repo, @RequestParam(required = false) String nCommits, @RequestParam(required = false) String nIssues, @RequestParam(required = false) String maxPages) {
         if (nCommits == null) {
@@ -61,7 +62,7 @@ public class ProjectController {
         if (maxPages == null) {
             maxPages = this.maxPages;
         }
-        ProjectGitMiner  response = getProjectFromAPI(workspace,repo, nCommits,nIssues,maxPages);
+        ProjectGitMiner response = getProjectFromAPI(workspace, repo, nCommits, nIssues, maxPages);
         String url = "http://localhost:8080/gitminer/projects";
         RestTemplate restTemplate = new RestTemplate();
         ProjectGitMiner project = restTemplate.postForObject(url, response, ProjectGitMiner.class);
@@ -81,11 +82,13 @@ public class ProjectController {
             List<Comment> comments = commentService.getComments(workspace,repo,issue.id);
             List<Pair<Comment,User>> commentAuthor = new ArrayList<Pair<Comment,User>>();
             if(!comments.isEmpty()){
-                for(Comment comment:comments){
-                    User user= comment.user;
-                    Pair<Comment,User> pair =Pair.of(comment, user);
+                for (Comment comment : comments) {
+                    if (comment.content.getRaw() == null) continue;
+                    User user = comment.user;
+                    Pair<Comment, User> pair = Pair.of(comment, user);
                     commentAuthor.add(pair);
                 }
+
             }
             commentsIssueAuthor.put(issue, commentAuthor);
 
